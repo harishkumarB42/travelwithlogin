@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiration india- Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+   
+    <style>
+        
+        html{
+        scroll-behavior:smooth;
+        }
+        section{
+        padding:80px 0;
+         }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            padding-top: 80px;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        #support,#contact,#Ticket{
+        display: none;
+          }
+           #support:target,#contact:target,#Ticket:target{
+            display:block;
+          }
+          #Flight,#train{
+            display :none;
+          }
+          
+          
+          #Flight:target,#train:target
+          {
+            display: block;
+          }
+        .error {
+  color: red;
+  font-size: 12px;
+}
+
+#login{
+  display: none;
+  scroll-margin-top: 100px;
+}
+
+#login:target {
+  display: block;
+}
+#reg{
+  display: none;
+  scroll-margin-top: 100px;
+}
+
+#reg:target {
+  display: block;
+}
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .hero-text .italic-overlay {
+            font-style: italic;
+            color: #d4e0ce; 
+        }
+
+        
+       .program-card{
+         height:250px;
+         border-radius:8px;
+         overflow:hidden;
+         position:relative;
+          background-size:cover;
+          background-position:center;
+
+    transition:all 0.4s ease;
+    }
+
+      .program-card:hover{
+    transform:scale(1.05);
+    }
+
+    .program-card:hover .card-overlay{
+    background:rgba(0,0,0,0.8);
+     }
+     .travel-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.flight-card { border-top: 5px solid #007bff; }
+.train-card { border-top: 5px solid #28a745; }
+
+h2 { margin-top: 0; color: #333; }
+.details p { margin: 8px 0; color: #555; }
+
+button {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+   }
+   .login{
+  
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+   }
+   .loginBox{
+  
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+   }
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+
+        
+        .wide-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            padding: 100px 0;
+            color: white;
+        }
+
+        .section-title-sm {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .explore-link {
+            color: #2c5545; 
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        
+        .custom-footer {
+            background-color: #22333b;
+            color: #a0aab2;
+            font-size: 0.9rem;
+            
+        }
+
+        .custom-footer h5 {
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        .custom-footer ul li{
+         margin-bottom:10px;
+        }
+
+          .custom-footer a:hover{
+       color:white ;
+        }
+        .navbar{
+         backdrop-filter: blur(8px);
+        }
+    
+input, select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+.password-box {
+  display: flex;
+}
+
+.password-box input {
+  flex: 1;
+}
+
+.password-box button {
+  margin-left: 5px;
+}
+.form-container {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+    </style>
+</head>
+<body> 
+    <section id="login" target="_blank" >
+
+<div class="container">
+<div class="row justify-content-center">
+
+<!-- SIGNUP -->
+<div class="col-md-5" id="signupBox">
+<h2 class="text-center">Signup</h2>
+
+<form id="signupForm">
+
+<input type="text" id="name" placeholder="Full Name" class="form-control mb-2">
+<span class="error" id="nameError"></span>
+
+<input type="email" id="email" placeholder="Email" class="form-control mb-2">
+<span class="error" id="emailError"></span>
+
+<input type="text" id="phone" placeholder="Phone Number" class="form-control mb-2">
+<span class="error" id="phoneError"></span>
+
+<input type="text" id="city" placeholder="City" class="form-control mb-2">
+<span class="error" id="cityError"></span>
+
+<div class="password-box mb-2">
+<input type="password" id="password" placeholder="Password" class="form-control">
+<button type="button" onclick="togglePassword('password')">👁</button>
+</div>
+<span class="error" id="passwordError"></span>
+
+<div class="password-box mb-2">
+<input type="password" id="confirmPassword" placeholder="Confirm Password" class="form-control">
+<button type="button" onclick="togglePassword('confirmPassword')">👁</button>
+</div>
+<span class="error" id="confirmError"></span>
+
+<button type="submit" class="btn btn-dark w-100">Register</button>
+
+</form>
+</div>
+
+<!-- LOGIN -->
+<div class="col-md-5 d-none" id="loginBox">
+<h2 class="text-center">Login</h2>
+
+<form id="signinForm">
+
+<input type="email" id="loginEmail" placeholder="Email" class="form-control mb-2">
+<span class="error" id="loginEmailError"></span>
+
+<div class="password-box mb-2">
+<input type="password" id="loginPassword" placeholder="Password" class="form-control">
+<button type="button" onclick="togglePassword('loginPassword')">👁</button>
+</div>
+<span class="error" id="loginPasswordError"></span>
+
+<button type="submit" class="btn btn-success w-100">Login</button>
+
+</form>
+</div>
+
+</div>
+</div>
+
+</section>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent position-absolute w-100 z-3 pt-4">
+        <div class="container">
+           <a class="navbar-brand d-flex align-items-center fw-bold text-white" href="#" style="font-family: 'Cinzel', serif;">
+            <video src="EXTRO.mp4" autoplay loop muted playsinline width="40" height="40" class="me-3" style="object-fit: cover; border-radius: 8px;"></video>
+            EXTRO
+        </a>
+        <ul class="nav justify-content-end" style="padding: 8px;">
+  <li class="nav-item">
+    <a class="nav-link active" aria-current="page" href="#">Home</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#Ticket" >Ticket</a>
+  </li>
+  <li class="nav-item">
+  <a class="nav-link" href="#contact" >Contact</a>
+  </li>
+  <li class="nav-item">
+<a class="nav-link" href="#support" >Support</a>
+  </li>
+  <li class="nav-item">
+ <a class="nav-link" href="#login" >Login</a>
+    
+</li>
+</ul>
+        </div>
+    </nav>
+    <header class="hero-section text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 hero-text">
+                    <h1 class="mb-3">PROVIDING <br><span class="italic-overlay">Inspiration</span> <br>INDIA</h1>
+                    <p class="lead w-75">Giving you the opportunity to protect, learn and grow as you experience some of the most amazing places on earth.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+   <section class="py-5 mt-5">
+  <div class="container">
+
+    <!-- TITLE SECTION -->
+    <div class="row mb-4">
+      <div class="col-lg-3">
+        <h3 class="serif-font fw-bold mb-3">
+          Working Holiday<br>PROGRAMS
+        </h3>
+        <p class="text-muted small">
+          Work and travel INDIA Working Holiday. Earn money, travel, volunteering, flatmates & language.
+        </p>
+        <a href="#" class="explore-link mt-2">
+          EXPLORE ALL PROGRAMS
+        </a>
+      </div>
+    </div>
+
+    <!-- FIRST GRID -->
+    <div class="row g-4">
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('008.JPG');">
+          <div class="card-overlay">
+            <h5>OOTY</h5>
+            <small>The queen of hill stations!!!</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('007.JPG');">
+          <div class="card-overlay">
+            <h5>KODAIKANAL</h5>
+            <small>The princess of hill stations</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('003.JPG');">
+          <div class="card-overlay">
+            <h5>GOA BEACH</h5>
+            <small>Famous for relaxation and adventure</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('009.JPG');">
+          <div class="card-overlay">
+            <h5>Himalaya</h5>
+            <small>Highest mountain range</small>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- SECOND GRID -->
+    <div class="row g-4 mt-3">
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('005.JPG');">
+          <div class="card-overlay">
+            <h5>TANJAVOOR</h5>
+            <small>Ancient historical place</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('006.JPG');">
+          <div class="card-overlay">
+            <h5>TAJ MAHAL</h5>
+            <small>One of the wonders of the world</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('0007.JPG');">
+          <div class="card-overlay">
+            <h5>DELHI</h5>
+            <small>Historic Mughal architecture</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="#" class="program-card d-block" style="background-image: url('004.JPG');">
+          <div class="card-overlay">
+            <h5>VELLORE FORT</h5>
+            <small>16th-century fort</small>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+    <section class="wide-banner my-5 text-center">
+        <div class="container">
+            <h2 class="display-4 fw-bold mb-3 serif-font">LEARN & GIVE BACK</h2>
+            <h3 class="italic-overlay mb-4 serif-font">With Our Conservation Camp</h3>
+            <p class="lead mx-auto" style="max-width: 600px;">Protect vulnerable wildlife and habitats globally & give back on your trip INDIA.</p>
+            <a href="#learn more">
+            <button class="btn btn-outline-light mt-3 px-4 py-2 rounded-0">LEARN MORE</button>
+            </a>
+        </div>
+    </section>
+    <section id="support" target="_blank">
+
+    <div class="container mt-5 pt-3" style="max-width: 900px;">
+        
+        <h3 class="mb-4" style="color: #4a4a4a;">Help Centre</h3>
+        <h5 class="mb-4 fw-normal" style="color: #4a4a4a;">Hi, Traveller</h5>
+
+        <div class="d-flex gap-3 mb-5">
+            <div class="position-relative flex-grow-1">
+                <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-muted"></i>
+                <input type="text" class="form-control rounded-pill py-2 ps-5 search-input" placeholder="How can we help?">
+            </div>
+            <button class="btn btn-blue rounded-pill px-4 py-2">Search</button>
+        </div>
+
+        <div class="d-flex justify-content-center mt-5 pt-4">
+            <div class="card border-0 shadow-sm p-4 text-center sign-in-card">
+                
+                <div class="icon-circle rounded-circle d-flex align-items-center justify-content-center mb-4 position-relative">
+                    <i class="bi bi-stars position-absolute text-warning" style="top: 15px; right: 15px; font-size: 1.2rem;"></i>
+                    <i class="bi bi-unlock-fill" style="font-size: 2.5rem; color: #2b70e4;"></i>
+                </div>
+
+                <p class="mb-4" style="color: #5f6368;">Sign in for customised help</p>
+                <button class="btn btn-blue rounded-pill w-100 py-2 mb-3">
+                    <a href="#login">sign in</a>
+                </button>
+                <a href="#" class="not-right-now-link">Not right now</a>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="btn btn-light bg-white border rounded-pill position-fixed shadow-sm d-flex align-items-center gap-2 px-3 py-2 floating-help">
+        <i class="bi bi-chat-left-text" style="font-size: 1.1rem;"></i> Help
+    </button>
+
+   
+    </section>
+    <section id="Ticket" target="_blank">
+        <div class="travel-container">
+
+          <div class="card flight-card">
+               <h2>Flights</h2>
+                  <img src="0001.jpg" alt="flight"class="img-fluid" >
+                     <a href="#Flight" class="btn btn-primary">Book Flight</a>
+            </div>
+        </div>
+
+  <div class="card train-card">
+    <h2>Trains</h2>
+    
+      <img src="0002.jpg" alt="train"class="img-fluid" >
+    <a href="#train" class="btn btn-success">Book Train</a>
+</div>
+
+    </section>
+    <section id="Flight">
+        <div class="booking-card">
+        <div class="booking-header d-flex align-items-center gap-2">
+            <i class="bi bi-airplane-engines fs-4"></i>
+            <h4 class="mb-0 fw-bold">Book Your Flight</h4>
+        </div>
+
+        <div class="p-4 p-md-5">
+            <form action="#" method="POST">
+                
+                <div class="mb-4 d-flex gap-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tripType" id="oneWay" value="oneWay">
+                        <label class="form-check-label fw-medium" for="oneWay">One Way</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tripType" id="roundTrip" value="roundTrip" checked>
+                        <label class="form-check-label fw-medium" for="roundTrip">Round Trip</label>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">From</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                            <input type="text" class="form-control" placeholder="City or Airport" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">To</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                            <input type="text" class="form-control" placeholder="City or Airport" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Departure Date</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                            <input type="date" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Return Date</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar3-fill"></i></span>
+                            <input type="date" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Passengers</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-people"></i></span>
+                            <select class="form-select">
+                                <option value="1">1 Adult</option>
+                                <option value="2">2 Adults</option>
+                                <option value="3">3 Adults</option>
+                                <option value="4">4 Adults</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Travel Class</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-star"></i></span>
+                            <select class="form-select">
+                                <option value="economy">Economy</option>
+                                <option value="premium">Premium Economy</option>
+                                <option value="business">Business Class</option>
+                                <option value="first">First Class</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" >
+                    Search Flights
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    </section>
+    <section id="train" >
+        <div class="train-booking-card">
+        <div class="train-header d-flex align-items-center gap-3">
+            <i class="bi bi-train-front-fill fs-3"></i>
+            <div>
+                <h4 class="mb-0 fw-bold">Book Train Tickets</h4>
+                <small class="opacity-75">Safe, secure, and fast booking</small>
+            </div>
+        </div>
+
+        <div class="p-4 p-md-5">
+            <form action="#" method="POST">
+                
+                <div class="row g-3 mb-4 station-container">
+                    <div class="col-md-5">
+                        <label class="form-label">From Station</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                            <input type="text" class="form-control" placeholder="Enter Source Station" required>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-2 d-flex align-items-end justify-content-center swap-btn-wrapper my-2 my-md-0">
+                        <div class="swap-btn" title="Swap Stations">
+                            <i class="bi bi-arrow-left-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label class="form-label">To Station</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                            <input type="text" class="form-control" placeholder="Enter Destination Station" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">Journey Date</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                            <input type="date" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <label class="form-label">Travel Class</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-ticket-detailed"></i></span>
+                            <select class="form-select">
+                                <option value="ALL" selected>All Classes</option>
+                                <option value="1A">AC First Class (1A)</option>
+                                <option value="2A">AC 2 Tier (2A)</option>
+                                <option value="3A">AC 3 Tier (3A)</option>
+                                <option value="CC">AC Chair Car (CC)</option>
+                                <option value="SL">Sleeper (SL)</option>
+                                <option value="2S">Second Sitting (2S)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Quota</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                            <select class="form-select">
+                                <option value="GN" selected>General</option>
+                                <option value="TQ">Tatkal</option>
+                                <option value="PT">Premium Tatkal</option>
+                                <option value="LD">Ladies</option>
+                                <option value="SS">Senior Citizen</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4 d-flex flex-wrap gap-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="flexiDate">
+                        <label class="form-check-label text-muted" for="flexiDate">
+                            Flexible with Date
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="availableOnly">
+                        <label class="form-check-label text-muted" for="availableOnly">
+                            Train with Available Berth
+                        </label>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-2">
+                    <button type="submit" >
+                        Search Trains 
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    </section>
+    <main id="contact">
+    <footer class="custom-footer py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="text-white fw-bold mb-3">INDIA EXTRO</h3>
+                    <p>adventure options include trekking in Yelagiri Hills, rock climbing in Hogenakkal, and scuba diving in Pondicherry—great weekend getaways without long travel
+</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Programs</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary">Working Holiday</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Volunteering</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Internships</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>About Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary">Our Story</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Team</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Careers</a></li>
+                    </ul>
+                </div>
+                <main class="contact">
+                    <h2>Contact</h2>
+                    <p>100+ Adventure Lane<br>ancient & historic place</p>
+                    <p>contact :+91 8610043405</p>
+                    <p>Email: info@indiaextro.com</p>
+                </main>
+            </div>
+        </div>
+        <p style="background: #333;color: #fff;text-align: center;padding: 15px;margin-top: 20px;">&copy; 2026 EXTRO travelling | Enjoyment and Adventure</p>
+    </footer>
+      </main>
+       <script>
+
+   
+    alert("⚠️ Please login or register first to continue")
+    
+
+function showPopup(message, type="success"){
+    let popup = document.createElement("div");
+    popup.innerText = message;
+
+    popup.style.position = "fixed";
+    popup.style.top = "20px";
+    popup.style.right = "20px";
+    popup.style.padding = "12px 20px";
+    popup.style.borderRadius = "6px";
+    popup.style.color = "#fff";
+    popup.style.zIndex = "9999";
+    popup.style.fontSize = "14px";
+    popup.style.boxShadow = "0 5px 10px rgba(0,0,0,0.2)";
+    
+    popup.style.background = (type === "success") ? "#28a745" : "#dc3545";
+
+    document.body.appendChild(popup);
+
+    setTimeout(()=>{
+        popup.remove();
+    },3000);
+}
+
+
+// ===== PASSWORD TOGGLE =====
+function togglePassword(id){ 
+    let field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+
+// ===== SIGNUP =====
+const signupForm = document.getElementById("signupForm");
+
+if(signupForm){
+signupForm.addEventListener("submit", function(e){
+e.preventDefault();
+
+let name = document.getElementById("name").value.trim();
+let email = document.getElementById("email").value.trim();
+let phone = document.getElementById("phone").value.trim();
+let city = document.getElementById("city").value.trim();
+let password = document.getElementById("password").value;
+let confirmPassword = document.getElementById("confirmPassword").value;
+
+document.querySelectorAll(".error").forEach(e=>e.innerText="");
+
+let valid=true;
+
+// VALIDATION
+if(name===""){
+document.getElementById("nameError").innerText="Required";
+valid=false;
+}
+
+let emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if(!emailRegex.test(email)){
+document.getElementById("emailError").innerText="Invalid Email";
+valid=false;
+}
+
+if(!/^\d{10}$/.test(phone)){
+document.getElementById("phoneError").innerText="10 digits only";
+valid=false;
+}
+
+if(!/^[A-Za-z ]+$/.test(city)){
+document.getElementById("cityError").innerText="Only alphabets";
+valid=false;
+}
+
+if(!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password)){
+document.getElementById("passwordError").innerText="Min 8 chars + number";
+valid=false;
+}
+
+if(password!==confirmPassword){
+document.getElementById("confirmError").innerText="Password mismatch";
+valid=false;
+}
+
+if(!valid) return;
+
+// SAVE USER
+localStorage.setItem("user", JSON.stringify({email,password}));
+
+showPopup("Signup Successful ✅");
+
+// RESET FORM
+signupForm.reset();
+
+// ===== SWITCH TO LOGIN =====
+document.getElementById("signupBox").classList.add("d-none");
+document.getElementById("loginBox").classList.remove("d-none");
+
+});
+}
+
+
+// ===== LOGIN =====
+const signinForm = document.getElementById("signinForm");
+
+if(signinForm){
+signinForm.addEventListener("submit", function(e){
+e.preventDefault();
+
+let email = document.getElementById("loginEmail").value.trim();
+let password = document.getElementById("loginPassword").value;
+
+document.querySelectorAll(".error").forEach(e=>e.innerText="");
+
+let user = JSON.parse(localStorage.getItem("user"));
+
+if(!user || user.email!==email || user.password!==password){
+document.getElementById("loginPasswordError").innerText="Invalid credentials";
+showPopup("Login Failed ❌","error");
+return;
+}
+
+// SUCCESS
+showPopup("Login Successful 🎉");
+
+// REDIRECT AFTER DELAY
+setTimeout(()=>{
+window.location.href = "index.html";
+},1500);
+
+});
+}
+
+</script>
+</body>
+</html>
